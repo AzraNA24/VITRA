@@ -34,7 +34,7 @@ const char* AP_PASSWORD = "12345678";
 #define LORA_FREQUENCY 433E6
 
 // SF HARUS SAMA di Sense, Link, dan Log
-#define LORA_SF 9
+#define LORA_SF 11
 
 #include "vitra_radio.h"
 

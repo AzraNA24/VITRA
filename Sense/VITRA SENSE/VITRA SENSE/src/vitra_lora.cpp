@@ -31,7 +31,6 @@
 #define LORA_FREQUENCY 433E6   // harus sama dengan Link dan Log
 #endif
 
-// SF HARUS SAMA di Sense, Link, dan Log (Link memakai 9).
 #ifndef LORA_SF
 #define LORA_SF 11
 

@@ -24,7 +24,7 @@ constexpr uint8_t MCP_ADDRESS  = 0x20;
 constexpr uint8_t OLED_ADDRESS = 0x3C;
 // Node ID tidak ditampilkan di OLED.
 // Nilai ini tetap dikirim bersama paket data.
-constexpr uint16_t NODE_ID = 1;
+constexpr uint16_t NODE_ID = 2;
 // -------------------- KONFIGURASI WAKTU --------------------
 constexpr unsigned long DEBOUNCE_MS        = 45;
 constexpr unsigned long BUTTON1_HOLD_MS    = 2500;
@@ -1892,27 +1892,32 @@ void matikanLayar() {
 void perbaruiRGB() {
   bool merah = false;
   bool hijau = false;
-  if (
-    triaseAsli != BELUM &&
-    triaseRe != BELUM &&
-    dataSensorValid
-  ) {
-    if (triaseRe > triaseAsli) {
-      // Re-triage lebih buruk.
+
+  // LED mulai bekerja setelah triase awal dipilih serta
+  // pembacaan HR dan SpO2 valid. Tidak perlu menunggu RR 90 detik.
+  if (triaseAsli != BELUM && dataSensorValid) {
+    Triase triaseUntukLED = triaseRe;
+
+    if (!rrTersedia || triaseRe == BELUM) {
+      // Triase SEMENTARA berdasarkan HR dan SpO2 saja (rr = 0 -> RR tidak
+      // dinilai). Ambang yang sama dengan hitungTriasePPG(), VITRA-Link, dan
+      // VITRA-Log: semuanya dari vitra_radio.h lewat vitraLoraLevel().
+      triaseUntukLED = (Triase)vitraLoraLevel(hr, spo2, 0);
+    }
+
+    // Bandingkan hasil sementara/akhir dengan triase awal.
+    // MERAH: kondisi terukur memburuk.
+    // HIJAU: kondisi terukur membaik.
+    // MATI: triase terukur sama dengan triase awal.
+    if (triaseUntukLED > triaseAsli) {
       merah = true;
-    } else {
-      // Re-triage sama atau lebih baik.
+    } else if (triaseUntukLED < triaseAsli) {
       hijau = true;
     }
   }
-  digitalWrite(
-    PIN_LED_RED,
-    merah ? HIGH : LOW
-  );
-  digitalWrite(
-    PIN_LED_GREEN,
-    hijau ? HIGH : LOW
-  );
+
+  digitalWrite(PIN_LED_RED, merah ? HIGH : LOW);
+  digitalWrite(PIN_LED_GREEN, hijau ? HIGH : LOW);
 }
 // =====================================================
 // BUZZER
@@ -1965,7 +1970,15 @@ void perbaruiLedEmergency(unsigned long sekarang) {
     );
   }
 }
-
+// =====================================================
+// DATA SENSOR PPG DARI ppg_view.cpp
+// =====================================================
+// Ambang HR / SpO2 / RR diambil dari vitra_radio.h lewat vitraLoraLevel(),
+// jadi sama dengan VITRA-Link dan VITRA-Log:
+//   SpO2 >= 95 stabil | 90-94 waspada | < 90 kritis
+//   HR   60-120 stabil | < 60 atau > 120 waspada | < 50 atau > 140 kritis
+//   RR   12-20 stabil | 10-11 atau 21-30 waspada | < 10 atau > 30 kritis
+// Nilai 0 = HIJAU, 1 = KUNING, 2 = MERAH (sama dengan enum Triase).
 Triase hitungTriasePPG(int nilaiSpO2, int nilaiHR, int nilaiRR) {
   return (Triase)vitraLoraLevel(nilaiHR, nilaiSpO2, nilaiRR);
 }

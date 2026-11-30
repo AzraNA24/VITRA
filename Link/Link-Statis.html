@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3B1646">
+<title>VITRA LINK</title>
+<style>
+:root{--cream:#FBF5EE;--tint:#F6E3E6;--line:#E3CBD0;--text:#24101F;--plum:#3B1646;--muted:#6B5566;--ok:#2E7D4F;--warn:#E8A317;--warnd:#8A5200;--crit:#B71C3C;--pri:#3B1646;--pink:#F4A3B5;--soft:#F1E4EE}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:#3B1646;background-image:linear-gradient(135deg,#B71C3C 0%,#3B1646 65%);background-attachment:fixed;color:var(--text);font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;color:var(--cream)}
+h1{margin:0;font-size:24px;letter-spacing:.5px;font-weight:800;display:flex;align-items:center;gap:10px}
+h1 svg{flex:none}
+h1 span{color:var(--pink)}
+.meta{color:var(--soft);font-size:13px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7CE0A5;margin-right:6px}
+.dot.bad{background:var(--pink);box-shadow:0 0 0 2px var(--cream)}
+#banner{display:none;background:var(--cream);color:var(--crit);border:2px solid var(--crit);border-left-width:10px;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-weight:800;animation:blink 1s infinite}
+#banner small{display:block;font-weight:500;color:var(--text)}
+@keyframes blink{50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){#banner{animation:none}}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}
+.chip{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.chip b{display:block;font-size:26px;color:var(--plum)}
+.chip span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.chip.c b{color:var(--crit)}
+.chip.w b{color:var(--warnd)}
+.chip.o b{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--cream);border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:14px;padding:14px}
+.card.warn{border-left-color:var(--warn)}
+.card.crit{border-color:var(--crit);border-left-color:var(--crit);box-shadow:0 0 0 2px var(--crit) inset}
+.card.off,.card.wait{border-left-color:#8A7A86;opacity:.88}
+.card.done{border-left-color:var(--pri);opacity:.92}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pid{font-weight:700;font-size:18px;color:var(--plum)}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--ok);color:#fff}
+.pill.warn{background:var(--warn);color:#2B1D00}
+.pill.crit{background:var(--crit);color:#fff}
+.pill.off,.pill.wait{background:#6F5E6B;color:#fff}
+.pill.done{background:var(--pri);color:#fff}
+.info{color:var(--muted);font-size:13px;margin-bottom:10px}
+.tri{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;margin-left:6px;color:#111}
+.tri.Hijau{background:#8FD6A9}
+.tri.Kuning{background:#F6D36B}
+.vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.v{background:var(--tint);border-radius:10px;padding:8px 6px;text-align:center;border-bottom:3px solid var(--ok)}
+.v.l1{border-bottom-color:var(--warn)}
+.v.l2{border-bottom-color:var(--crit)}
+.vl{color:var(--muted);font-size:11px;text-transform:uppercase}
+.vv{font-size:24px;font-weight:700;color:var(--plum)}
+.vv small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.v.l1 .vv{color:var(--warnd)}
+.v.l2 .vv{color:var(--crit)}
+.why{margin-top:10px;font-weight:600;font-size:13px;color:var(--crit)}
+.why.w{color:var(--warnd)}
+.foot{margin-top:8px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.empty{grid-column:1/-1;color:var(--soft);text-align:center;padding:36px 0}
+.card .empty{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1><svg width="38" height="38" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120" fill="none" stroke="#FBF5EE" stroke-width="10" stroke-dasharray="7 11" stroke-linecap="round"/><circle cx="130" cy="130" r="96" fill="#3B1646"/><polyline points="50,130 88,130 100,96 114,166 128,112 136,130 168,130 176,116 184,142 190,130 210,130" fill="none" stroke="#FBF5EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>VITRA <span>LINK</span></h1>
+  <div class="meta">
+    <span><i class="dot" id="dot"></i><span id="conn">Menghubungkan&hellip;</span></span>
+    <span>Paket SENSE: <b id="pk">0</b></span>
+    <span>Uptime: <b id="up">-</b></span>
+  </div>
+</header>
+
+<div id="banner"></div>
+
+<div class="sum">
+  <div class="chip"><b id="n_all">0</b><span>Pasien</span></div>
+  <div class="chip c"><b id="n_crit">0</b><span>Kritis</span></div>
+  <div class="chip w"><b id="n_warn">0</b><span>Waspada</span></div>
+  <div class="chip o"><b id="n_ok">0</b><span>Normal</span></div>
+  <div class="chip"><b id="n_done">0</b><span>Selesai</span></div>
+  <div class="chip"><b id="n_off">0</b><span>Offline / menunggu</span></div>
+</div>
+
+<div class="grid" id="grid"><div class="empty">Memuat&hellip;</div></div>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let OFFLINE_S = 40;   // diisi dari server (d.off)
+const ESC = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ESC[c]);
+const ALERT_TXT = ['', 'menunggu konfirmasi LOG\u2026', 'diterima VITRA LOG \u2713'];
+const RANK = {crit:0, warn:1, off:2, wait:3, ok:4, done:5};
+
+function fmtAgo(s){
+  if (s < 60) return s + ' dtk lalu';
+  if (s < 3600) return Math.floor(s / 60) + ' mnt lalu';
+  return Math.floor(s / 3600) + ' jam lalu';
+}
+
+function fmtUp(s){
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  return h > 0 ? h + ' j ' + m + ' m' : m + ' m ' + (s % 60) + ' d';
+}
+
+// [kelas css, label]
+function state(p){
+  if (p.lv === 2) return ['crit', 'KRITIS'];
+  if (p.done) return ['done', 'SESI SELESAI'];
+  if (!p.hasv) return ['wait', 'MENUNGGU SENSE'];
+  if (p.ago > OFFLINE_S) return ['off', 'SENSE OFFLINE'];
+  if (p.lv === 1) return ['warn', 'WASPADA'];
+  return ['ok', 'NORMAL'];
+}
+
+function tile(label, val, unit, lv){
+  return '<div class="v l' + lv + '"><div class="vl">' + label +
+         '</div><div class="vv">' + val + '<small>' + unit + '</small></div></div>';
+}
+
+function card(p){
+  const st = state(p);
+  const off = p.hasv && !p.done && p.ago > OFFLINE_S;
+
+  const info = p.reg
+    ? esc(p.age) + ' &middot; ' + esc(p.gender) + ' &middot; ' + esc(p.status) +
+      '<span class="tri ' + esc(p.triage) + '">' + esc(p.triage) + '</span>'
+    : 'Belum terdaftar di VITRA LOG';
+
+  let body;
+
+  if (p.hasv) {
+    body = '<div class="vitals">' +
+      tile('HR',   p.hr   > 0 ? p.hr : '--',                 'bpm', p.lh) +
+      tile('SpO2', p.spo2 > 0 ? p.spo2 : '--',               '%',   p.ls) +
+      tile('RR',   p.rr   > 0 ? p.rr   : '--',               'rpm', p.lr || 0) +
+      '</div>';
+  } else {
+    body = '<div class="empty" style="padding:16px 0">Menunggu data VITRA SENSE&hellip;</div>';
+  }
+
+  let why = '';
+  if (p.lv > 0 && p.why) {
+    why = '<div class="why' + (p.lv === 1 ? ' w' : '') + '">' +
+          esc(p.why.split('+').join(', ')) + '</div>';
+  }
+
+  let foot = '';
+  if (p.hasv) {
+    foot += '<div class="foot"><span>' + fmtAgo(p.ago) + (off ? ' &middot; SENSE OFFLINE' : '') +
+            '</span><span>RSSI ' + p.rssi + ' dBm</span></div>';
+  }
+  if (p.alert > 0) {
+    foot += '<div class="foot"><span>Alert: ' + ALERT_TXT[p.alert] + '</span></div>';
+  }
+
+  return '<div class="card ' + st[0] + '">' +
+    '<div class="top"><span class="pid">' + esc(p.id) + '</span>' +
+    '<span class="pill ' + st[0] + '">' + st[1] + '</span></div>' +
+    '<div class="info">' + info + '</div>' + body + why + foot + '</div>';
+}
+
+function render(d){
+  OFFLINE_S = d.off;
+  const ps = d.patients.slice().sort((a, b) =>
+    RANK[state(a)[0]] - RANK[state(b)[0]] || a.id.localeCompare(b.id));
+
+  const cnt = {crit:0, warn:0, ok:0, off:0, wait:0, done:0};
+  ps.forEach(p => cnt[state(p)[0]]++);
+
+  $('n_all').textContent  = ps.length;
+  $('n_crit').textContent = cnt.crit;
+  $('n_warn').textContent = cnt.warn;
+  $('n_ok').textContent   = cnt.ok;
+  $('n_off').textContent  = cnt.off + cnt.wait;
+  $('n_done').textContent = cnt.done;
+  $('pk').textContent     = d.packets;
+  $('up').textContent     = fmtUp(d.uptime);
+
+  const cr = ps.filter(p => state(p)[0] === 'crit');
+  const b = $('banner');
+
+  if (cr.length > 0) {
+    let sub;
+    if (cr.some(p => p.alert === 1)) sub = 'Mengirim alert ke VITRA LOG\u2026';
+    else if (cr.every(p => p.alert === 2)) sub = 'Alert sudah diterima VITRA LOG';
+    else sub = 'Memverifikasi pembacaan kritis\u2026';
+
+    b.style.display = 'block';
+    b.innerHTML = '&#9888; EMERGENCY: ' + cr.map(p => esc(p.id)).join(', ') +
+                  '<small>' + sub + '</small>';
+    document.title = '(!) VITRA LINK';
+  } else {
+    b.style.display = 'none';
+    document.title = 'VITRA LINK';
+  }
+
+  $('grid').innerHTML = ps.length > 0
+    ? ps.map(card).join('')
+    : '<div class="empty">Belum ada pasien atau data SENSE.</div>';
+}
+
+// ---- Data contoh (statis): HTML ini tidak memerlukan perangkat LINK ----
+const DATA = {
+  packets: 128, uptime: 5400, off: 40,
+  patients: [
+    {id:"VITRA-001", reg:true,  age:"Dewasa",    gender:"Pria",   status:"Sadar",        triage:"Hijau",  hasv:true, hr:78,  spo2:98, rr:16, lh:0, ls:0, lr:0, lv:0, why:"",                                   ago:6,   rssi:-72, alert:0, sos:0, done:false},
+    {id:"VITRA-002", reg:true,  age:"Lansia",    gender:"Wanita", status:"Bingung",      triage:"Kuning", hasv:true, hr:124, spo2:93, rr:22, lh:1, ls:1, lr:1, lv:1, why:"HR Waspada+SpO2 Waspada+RR Waspada", ago:11,  rssi:-85, alert:0, sos:0, done:false},
+    {id:"VITRA-003", reg:true,  age:"Dewasa",    gender:"Pria",   status:"Tidak respon", triage:"Kuning", hasv:true, hr:152, spo2:86, rr:8,  lh:2, ls:2, lr:2, lv:2, why:"HR Kritis+SpO2 Kritis+RR Kritis",    ago:4,   rssi:-91, alert:1, sos:0, done:false},
+    {id:"VITRA-004", reg:true,  age:"Remaja",    gender:"Wanita", status:"Sadar",        triage:"Hijau",  hasv:true, hr:82,  spo2:97, rr:15, lh:0, ls:0, lr:0, lv:2, why:"Jatuh",                              ago:9,   rssi:-78, alert:2, sos:1, done:false},
+    {id:"VITRA-005", reg:true,  age:"Anak-anak", gender:"Pria",   status:"Sadar",        triage:"Hijau",  hasv:true, hr:96,  spo2:99, rr:18, lh:0, ls:0, lr:0, lv:0, why:"",                                   ago:300, rssi:-95, alert:0, sos:0, done:false},
+    {id:"VITRA-006", reg:false, age:"",          gender:"",       status:"",             triage:"",       hasv:false,hr:0,   spo2:0,  rr:0,  lh:0, ls:0, lr:0, lv:0, why:"",                                   ago:0,   rssi:0,   alert:0, sos:0, done:false}
+  ]
+};
+
+render(DATA);
+$('dot').className = 'dot';
+$('conn').textContent = 'Data contoh';
+</script>
+</body>
+</html>
