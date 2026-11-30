@@ -10,6 +10,7 @@
 // ESP32-C3 SuperMini + MCP23017 + OLED SH1106
 // =====================================================
 // -------------------- PIN ESP32 --------------------
+// =====================================================
 constexpr uint8_t PIN_LED_EMERGENCY = 1;
 constexpr uint8_t PIN_LED_RED       = 3;
 constexpr uint8_t PIN_LED_GREEN     = 4;
